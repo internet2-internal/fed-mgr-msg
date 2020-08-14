@@ -1,0 +1,125 @@
+{
+  "asyncapi": "2.0.0",
+
+  "info": {
+    "title": "AsyncAPI Sample App",
+    "description": "This is a sample server.",
+    "termsOfService": "http://asyncapi.org/terms/",
+    "contact": {
+      "name": "API Support",
+      "url": "http://www.asyncapi.org/support",
+      "email": "support@asyncapi.org"
+    },
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version": "1.0.1"
+  }
+
+  "servers": {
+    "development": {
+      "url": "development.gigantic-server.com",
+      "description": "Development server",
+      "protocol": "mqtt"
+    },
+    "staging": {
+      "url": "staging.gigantic-server.com",
+      "description": "Staging server",
+      "protocol": "secure-mqtt"
+    },
+    "production": {
+      "url": "api.gigantic-server.com",
+      "description": "Production server",
+      "protocol": "secure-mqtt"
+    }
+  }
+
+  "channels": {
+    "user/signedup": {
+      "subscribe": {
+        "message": {
+          "$ref": "#/components/messages/userSignedUp"
+        }
+      }
+    }
+  }
+
+  "components": {
+    "schemas": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      },
+      "sentAt": {
+        "type": "string",
+        "format": "datetime"
+      },
+      "address": {
+        "type": "object",
+        "properties": {
+          "street": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": {
+      "userSignedUp": {
+        "summary": "Action to sign a user up.",
+        "description": "Multiline description of what this action does.\nHere you have another line.\n",
+        "tags": [
+          {
+            "name": "user"
+          },
+          {
+            "name": "signup"
+          }
+        ],
+        "bindings": {
+          "mqtt": {
+            "cleanSession": false,
+            "clientId": "myApp"
+          }
+        },
+        "headers": {
+          "type": "object",
+          "properties": {
+            "myAppHeader": {
+              "type": "string"
+            }
+          }
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "username": {
+              "type": "string"
+            },
+            "email": {
+              "$ref": "#/components/schemas/email"
+            },
+            "address": {
+              "$ref": "#/components/schemas/address"
+            },
+            "sentAt": {
+              "$ref": "#/components/schemas/sentAt"
+            }
+          }
+        }
+      }
+    }
+  }
+}
