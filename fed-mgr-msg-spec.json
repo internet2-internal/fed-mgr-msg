@@ -3,7 +3,7 @@
 
   "info": {
     "title": "Federation Manager Async API",
-    "description": "This is a sample server.",
+    "description": "Draft 00: Specification of the Async API for TAP-ICP Federation Manager Messaging",
     "termsOfService": "http://asyncapi.org/terms/",
     "contact": {
       "name": "API Support",
