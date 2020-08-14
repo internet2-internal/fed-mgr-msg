@@ -1,0 +1,25 @@
+= event-msg:  Event-Driven Architecture
+
+:Email:     hazelton@internet2.edu
+:Date:      2020-08-14
+:Revision:  00
+:SelfLink:  https://github.internet2.edu/internet2/fed-mgr-msg/README.adoc
+:Editor:    Keith Hazelton
+:Email:     hazelton@internet2.edu 
+:Copyright: (C) 2020 Internet2, InCommon Trusted Access Platform
+
+[INFO]
+====
+Revision: {Revision} ({Date}) +
+Self-link: {SelfLink} +
+Editor: {Editor}, {Email} +
+{Copyright}
+
+====
+=== Resources and Links
+* https://www.asyncapi.com/ <= Async API Home
+* Federation Manager
+** https://todos.internet2.edu/browse/FMIC-25 <= JIRA Issues: FMIC-25 FM Message Consumer Creation
+** link:fm/federation-manager-pxp.adoc[] <= Federation Manager P*P
+** link:https://docs.google.com/document/d/1jS2eyBXV49hs29WSAJxpPeWn6Xz2HE5vzhZI4q8EbDg/edit?usp=sharing[] <= FM Message Schema
+** link:fed-mgr-msg-api.json[] <= Draft 00 Specification of the Async API for TAP-ICP Federation Manager Messaging
