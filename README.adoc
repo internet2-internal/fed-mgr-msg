@@ -22,4 +22,4 @@ Editor: {Editor}, {Email} +
 ** https://todos.internet2.edu/browse/FMIC-25 <= JIRA Issues: FMIC-25 FM Message Consumer Creation
 ** link:fm/federation-manager-pxp.adoc[] <= Federation Manager P*P
 ** link:https://docs.google.com/document/d/1jS2eyBXV49hs29WSAJxpPeWn6Xz2HE5vzhZI4q8EbDg/edit?usp=sharing[] <= FM Message Schema
-** link:fed-mgr-msg-api.json[] <= Draft 00 Specification of the Async API for TAP-ICP Federation Manager Messaging
+** link:./fed-mgr-msg-api.json[] <= Draft 00 Specification of the Async API for TAP-ICP Federation Manager Messaging
