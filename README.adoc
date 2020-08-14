@@ -3,7 +3,7 @@
 :Email:     hazelton@internet2.edu
 :Date:      2020-08-14
 :Revision:  00
-:SelfLink:  https://github.internet2.edu/internet2/fed-mgr-msg/README.adoc
+:SelfLink:  https://github.internet2.edu/internet2/fed-mgr-msg/blob/master/README.adoc
 :Editor:    Keith Hazelton
 :Email:     hazelton@internet2.edu 
 :Copyright: (C) 2020 Internet2, InCommon Trusted Access Platform
