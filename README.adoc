@@ -20,7 +20,7 @@ Editor: {Editor}, {Email} +
 * https://www.asyncapi.com/ <= Async API Home
 * Federation Manager
 ** https://todos.internet2.edu/browse/FMIC-25 <= JIRA Issues: FMIC-25 FM Message Consumer Creation
-** link:federation-manager-pxp.adoc[] <= Federation Manager P*P
+** link:https://github.internet2.edu/internet2/event-msg/blob/master/fm/federation-manager-pxp.adoc[] <= Federation Manager P*P
 ** link:https://github.internet2.edu/internet2/event-msg/blob/master/fm/federation-manager-message-formats.adoc[] <= FM Message Schema
 ** link:fed-mgr-msg-spec.json[] <= Draft 00 Specification of the Async API for TAP-ICP Federation Manager Messaging
 ** link:asyncApiDoc.md[] <= Federation Manager Async API Documentation
