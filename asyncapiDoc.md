@@ -1,4 +1,4 @@
-# AsyncAPI Sample App 1.0.0 documentation
+# Federation Manager AsyncAPI 1.0.0 Documentation
 
 Draft 00: Specification of the Async API for TAP-ICP Federation Manager Messaging
 ## Table of Contents
