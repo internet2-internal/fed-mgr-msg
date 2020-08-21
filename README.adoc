@@ -1,8 +1,8 @@
 = event-msg:  Event-Driven Architecture
 
 :Email:     hazelton@internet2.edu
-:Date:      2020-08-14
-:Revision:  00
+:Date:      2020-08-21
+:Revision:  01
 :SelfLink:  https://github.internet2.edu/internet2/fed-mgr-msg/blob/master/README.adoc
 :Editor:    Keith Hazelton
 :Email:     hazelton@internet2.edu 
@@ -23,3 +23,5 @@ Editor: {Editor}, {Email} +
 ** link:https://github.internet2.edu/internet2/event-msg/blob/master/fm/federation-manager-pxp.adoc[] <= Federation Manager P*P
 ** link:https://github.internet2.edu/internet2/event-msg/blob/master/fm/federation-manager-message-formats.adoc[] <= FM Message Schema
 ** link:https://github.internet2.edu/internet2/fed-mgr-msg/blob/master/fed-mgr-msg-spec.json[] <= Draft 00 Specification of the Async API for TAP-ICP Federation Manager Messaging
+** link:asyncApiDoc.md[] <= Federation Manager Async API Documentation
+** link:asyncApi.yml[] <= Federation Manager Async API specification, YAML representation
