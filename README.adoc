@@ -1,4 +1,4 @@
-= event-msg:  Event-Driven Architecture
+= fed-mgr-msg:  Event-Driven Architecture
 
 :Email:     hazelton@internet2.edu
 :Date:      2020-08-21
