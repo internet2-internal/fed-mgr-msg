@@ -17,7 +17,6 @@ Editor: {Editor}, {Email} +
 
 ====
 === Resources and Links
-* https://www.asyncapi.com/ <= Async API Home
 * Federation Manager
 ** https://todos.internet2.edu/browse/FMIC-25 <= JIRA Issues: FMIC-25 FM Message Consumer Creation
 ** link:https://github.internet2.edu/internet2/event-msg/blob/master/fm/federation-manager-pxp.adoc[] <= Federation Manager P*P
@@ -25,4 +24,5 @@ Editor: {Editor}, {Email} +
 ** link:fed-mgr-msg-spec.json[] <= Draft 00 Specification of the Async API for Federation Manager Messaging, JSON representstion
 ** link:asyncApi.yml[] <= Draft 00 Specification of the Async API for Federation Manager Messaging, YAML representation
 ** link:asyncApiDoc.md[] <= Draft 00 Federation Manager Async API Documentation
+* https://www.asyncapi.com/ <= Async API Home
 
