@@ -47,46 +47,64 @@
 
   "components": {
     "schemas": {
-      "email": {
-         "type": "array",
-         "items": {
-           "type": "object",
-           "properties": {
-             "address": {"type": "string"},
-             "type": {"type": "string"},                    }
-             "verified": {"type": "string"}
-            }
-        },
 
-      "email": {
-        "type": "string",
-        "format": "email"
+      "identifier": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "string"},
+            "type": {"type": "string"},
+            "description": {"type": "string"}
+            }
+        }
       },
+
       "lastModified": {
         "type": "string",
         "format": "datetime"
       },
-      "address": {
-        "type": "object",
-        "properties": {
-          "street": {
-            "type": "string"
-          },
-          "postalCode": {
-            "type": "string"
-          },
-          "city": {
-            "type": "string"
-          },
-          "region": {
-            "type": "string"
-          },
-          "country": {
-            "type": "string"
+
+      "email": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "address": {"type": "string"},
+            "type": {"type": "string"},                    }
+            "verified": {"type": "string"}
           }
         }
+      },
+
+      "name": {
+          "type": "object",
+          "properties": {
+              "family": {"type": "string"},
+              "given": {"type": "string"},
+              "middle": {"type": "string"},
+              "type": {"type": "string"}
+          }
+      },
+
+      "telephoneNumber": {
+          "type": "array",
+          "description": "same as telephoneNumber in Core Attribute Specification",
+          "items": {
+              "type": "object",
+              "properties": {
+                  "number": {"type": "string"},
+                  "type": {"type": "string"},
+                  "verified": {"type": "string"}
+              }
+          }
+      },
+
+      "fmIsIdentityProofed": {
+        "type": "boolean"
       }
     },
+
     "messages": {
       "userSignedUp": {
         "summary": "Action to sign a user up.",
@@ -116,7 +134,10 @@
         "payload": {
           "type": "object",
           "properties": {
-            "username": {
+            "lastModified": {
+              "$ref": "#/components/schemas/lastModified"
+            }
+            "userna": {
               "type": "string"
             },
             "email": {
@@ -125,9 +146,7 @@
             "address": {
               "$ref": "#/components/schemas/address"
             },
-            "lastModified": {
-              "$ref": "#/components/schemas/lastModified"
-            }
+
           }
         }
       }
