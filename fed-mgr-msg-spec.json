@@ -51,7 +51,7 @@
         "type": "string",
         "format": "email"
       },
-      "sentAt": {
+      "lastModified": {
         "type": "string",
         "format": "datetime"
       },
@@ -89,7 +89,7 @@
           }
         ],
         "bindings": {
-          "mqtt": {
+          "amqp": {
             "cleanSession": false,
             "clientId": "myApp"
           }
@@ -114,8 +114,8 @@
             "address": {
               "$ref": "#/components/schemas/address"
             },
-            "sentAt": {
-              "$ref": "#/components/schemas/sentAt"
+            "lastModified": {
+              "$ref": "#/components/schemas/lastModified"
             }
           }
         }
