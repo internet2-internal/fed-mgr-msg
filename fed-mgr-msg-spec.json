@@ -48,6 +48,17 @@
   "components": {
     "schemas": {
       "email": {
+         "type": "array",
+         "items": {
+           "type": "object",
+           "properties": {
+             "address": {"type": "string"},
+             "type": {"type": "string"},                    }
+             "verified": {"type": "string"}
+            }
+        },
+
+      "email": {
         "type": "string",
         "format": "email"
       },
