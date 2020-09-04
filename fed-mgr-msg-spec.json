@@ -1,6 +1,6 @@
 {
   "asyncapi": "2.0.0",
-
+  "id": "https://github.internet2.edu/internet2/fmPersonApi",
   "info": {
     "title": "Federation Manager Async API",
     "description": "Draft 00: Specification of the Async API for TAP-ICP Federation Manager Messaging",
@@ -9,124 +9,151 @@
       "name": "API Support",
       "url": "http://www.asyncapi.org/support",
       "email": "support@asyncapi.org"
-    },
-    "license": {
-      "name": "Apache 2.0",
-      "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
-    },
-    "version": "1.0.0"
   },
-
+  "license": {
+    "name": "Apache 2.0",
+    "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+  },
+  "version": "1.0.0"
+},
   "servers": {
     "development": {
-      "url": "development.gigantic-server.com",
+      "url": "dev.fm.internet2.edu",
       "description": "Development server",
-      "protocol": "mqtt"
+      "protocol": "amqp"
     },
     "staging": {
-      "url": "staging.gigantic-server.com",
+      "url": "staging.fm.internet2.edu",
       "description": "Staging server",
-      "protocol": "secure-mqtt"
+      "protocol": "amqp"
     },
     "production": {
-      "url": "api.gigantic-server.com",
+      "url": "api.fm.internet2.edu",
       "description": "Production server",
-      "protocol": "secure-mqtt"
+      "protocol": "amqp"
     }
   },
-
   "channels": {
-    "user/signedup": {
+    "fmPerson": {
+      "publish": {
+        "message": {
+          "$ref": "#/components/schemas/fmPerson"
+        }
+      },
       "subscribe": {
         "message": {
-          "$ref": "#/components/messages/userSignedUp"
+          "$ref": "#/components/schemas/fmPerson"
         }
       }
     }
   },
-
   "components": {
     "schemas": {
-
+      "lastModified": {
+        "type": "datetime"
+      },
+      "schoemas": {
+        "type": "string"
+      },
+      "eventType": {
+        "type": "string",
+        "description": "One of the following: create, read, update, delete"
+      },
       "identifier": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
-            "value": {"type": "string"},
-            "type": {"type": "string"},
-            "description": {"type": "string"}
+            "value": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
             }
+          }
         }
       },
-
-      "lastModified": {
-        "type": "string",
-        "format": "datetime"
-      },
-
       "email": {
         "type": "array",
+        "description": "same as telephoneNumber in Core Attribute Specification",
         "items": {
           "type": "object",
           "properties": {
-            "address": {"type": "string"},
-            "type": {"type": "string"},                    }
-            "verified": {"type": "string"}
+            "address": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "verified": {
+              "type": "string"
+            }
           }
         }
       },
-
       "name": {
+        "type": "object",
+        "properties": {
+          "family": {
+            "type": "string"
+          },
+          "given": {
+            "type": "string"
+          },
+          "middle": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "telephoneNumber": {
+        "type": "array",
+        "description": "same as telephoneNumber in Core Attribute Specification",
+        "items": {
           "type": "object",
           "properties": {
-              "family": {"type": "string"},
-              "given": {"type": "string"},
-              "middle": {"type": "string"},
-              "type": {"type": "string"}
+            "number": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "verified": {
+              "type": "string"
+            }
           }
+        }
       },
-
-      "telephoneNumber": {
-          "type": "array",
-          "description": "same as telephoneNumber in Core Attribute Specification",
-          "items": {
-              "type": "object",
-              "properties": {
-                  "number": {"type": "string"},
-                  "type": {"type": "string"},
-                  "verified": {"type": "string"}
-              }
-          }
-      },
-
       "fmIsIdentityProofed": {
         "type": "boolean"
       }
     },
-
-    "messages": {
-      "userSignedUp": {
-        "summary": "Action to sign a user up.",
-        "description": "Multiline description of what this action does.\nHere you have another line.\n",
+    "schemas": {
+      "fmPerson": {
+        "summary": "Action taken on a Federation Manager person",
+        "description": "Describes a CRUD action on a person by the Federation Manager",
         "tags": [
           {
-            "name": "user"
+            "name": "person"
           },
           {
-            "name": "signup"
+            "name": "fedMgr"
           }
         ],
         "bindings": {
           "amqp": {
-            "cleanSession": false,
-            "clientId": "myApp"
+            "clientId": "fmPersonCrudClient"
           }
         },
         "headers": {
           "type": "object",
           "properties": {
-            "myAppHeader": {
+            "header": {
               "type": "string"
             }
           }
@@ -134,19 +161,36 @@
         "payload": {
           "type": "object",
           "properties": {
+            "resourceType": {
+              "type": "string"
+            },
+            "resourceTypeVersion": {
+              "type": "string"
+            },
+            "schoemas": {
+              "$ref": "#/components/schemas/schoemas"
+            },
+            "eventType": {
+              "$ref": "#/components/schemas/eventType"
+            },
             "lastModified": {
               "$ref": "#/components/schemas/lastModified"
-            }
-            "userna": {
-              "type": "string"
+            },
+            "identifier": {
+              "$ref": "#/components/schemas/identifier"
             },
             "email": {
               "$ref": "#/components/schemas/email"
             },
-            "address": {
-              "$ref": "#/components/schemas/address"
+            "name": {
+              "$ref": "#/components/schemas/name"
             },
-
+            "telephoneNumber": {
+              "$ref": "#/components/schemas/telephoneNumber"
+            },
+            "fmIsIdentityProofed": {
+              "$ref": "#/components/schemas/fmIsIdentityProofed"
+            }
           }
         }
       }
