@@ -1,62 +1,76 @@
-asyncapi: '2.0.0'
-info:
-  title: AsyncAPI Sample App
-  version: '1.0.0'
-  description: 'Draft 00: Specification of the Async API for TAP-ICP Federation Manager Messaging'
-
-defaultContentType: application/json
-
-servers:
-  development:
-    url: development.gigantic-server.com
-    description: Development server
-    protocol: mqtt
-  staging:
-    url: staging.gigantic-server.com
-    description: Staging server
-    protocol: secure-mqtt
-  production:
-    url: api.gigantic-server.com
-    description: Production server
-    protocol: secure-mqtt
-
-channels:
-  'https://fm.internet2.edu/crud':
-    description: Every time a person record on FM changes FM publishes a create/read/update/delete message
-    subscribe:
-      message:
-        $ref: '#/components/messages/crud'
-    publish:
-      message:
-        $ref: '#/components/messages/crud'
-
-components:
-  schemas:
-    email:
+asyncapi: "2.0.0"
+id: "https://github.internet2.edu/internet2/fmPersonApi"
+info: 
+ title: "Federation Manager Async API"
+ description: "Draft 00: Specification of the Async API for TAP-ICP Federation Manager Messaging"
+ termsOfService: "http://asyncapi.org/terms/"
+ contact: 
+  name: "API Support"
+  url: "http://www.asyncapi.org/support"
+  email: "support@asyncapi.org"
+ license: 
+  name: "Apache 2.0"
+  url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+ version: "1.0.0"
+servers: 
+ development: 
+  url: "dev.fm.internet2.edu"
+  description: "Development server"
+  protocol: amqp
+ staging: 
+  url: "staging.fm.internet2.edu"
+  description: "Staging server"
+  protocol: amqp
+ production: 
+  url: "api.fm.internet2.edu"
+  description: "Production server"
+  protocol: amqp
+channels: 
+ fmPerson: 
+  publish: 
+   message: 
+    "$ref": "#/components/schemas/fmPerson"
+  subscribe: 
+   message: 
+    "$ref": "#/components/schemas/fmPerson"
+components: 
+ schemas: 
+  fmPerson: 
+   summary: "Action taken on a Federation Manager person"
+   description: "Describes a CRUD action on a person by the Federation Manager"
+   tags: 
+    - 
+   name: person
+    - 
+   name: fedMgr
+   bindings: 
+    amqp: 
+     clientId: fmPersonCrudClient
+   headers: 
+    type: object
+    properties: 
+     header: 
       type: string
-    sentAt:
+   payload: 
+    type: object
+    properties: 
+     resourceType: 
       type: string
-    address:
-      type: object
-      properties:
-        street:
-          type: string
-        postalCode:
-          type: string
-        city:
-          type: string
-        region:
-          type: string
-        country:
-          type: string
-  messages:
-    crud:
-      payload:
-        type: object
-        properties:
-          email:
-            $ref: '#/components/schemas/email'
-          sentAt:
-            $ref: '#/components/schemas/sentAt'
-          address:
-            $ref: '#/components/schemas/address'
+     resourceTypeVersion: 
+      type: string
+     schoemas: 
+      "$ref": "#/components/schemas/schoemas"
+     eventType: 
+      "$ref": "#/components/schemas/eventType"
+     lastModified: 
+      "$ref": "#/components/schemas/lastModified"
+     identifier: 
+      "$ref": "#/components/schemas/identifier"
+     email: 
+      "$ref": "#/components/schemas/email"
+     name: 
+      "$ref": "#/components/schemas/name"
+     telephoneNumber: 
+      "$ref": "#/components/schemas/telephoneNumber"
+     fmIsIdentityProofed: 
+      "$ref": "#/components/schemas/fmIsIdentityProofed"
