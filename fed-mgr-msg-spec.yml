@@ -42,7 +42,13 @@ components:
       type: string
     eventType:
       type: string
-      description: 'one of the following: create, read, update, delete'
+      enum:
+      - create
+      - read
+      - update
+      - delete
+      - personadd
+      - personremove
     identifier:
       type: array
       items:
@@ -50,6 +56,10 @@ components:
         properties:
           value:
             type: string
+            enum:
+            - fm-user-pk
+            - fm-role-pk
+            - fm-org-pk
           type:
             type: string
           description:
@@ -67,16 +77,18 @@ components:
           verified:
             type: string
     name:
-      type: object
-      properties:
-        family:
-          type: string
-        given:
-          type: string
-        middle:
-          type: string
-        type:
-          type: string
+      type: array
+      items:
+        type: object
+        properties:
+          family:
+            type: string
+          given:
+            type: string
+          middle:
+            type: string
+          type:
+            type: string
     telephoneNumber:
       type: array
       description: same as telephoneNumber in Core Attribute Specification
@@ -91,6 +103,7 @@ components:
             type: string
     fmIsIdentityProofed:
       type: boolean
+
   messages:
     fmPerson:
       summary: Action taken on a Federation Manager person

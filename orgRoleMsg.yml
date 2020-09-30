@@ -2,6 +2,7 @@
 asyncapi: 2.0.0
 
 channels:
+
   fmPerson:
     publish:
       message:
@@ -23,3 +24,69 @@ channels:
         "$ref": "#/components/messages/fmRole"
     subscribe:
         "$ref": "#/components/messages/fmRole"
+
+components:
+  schemas:
+    lastModified:
+      type: string
+    schemas:
+      type: string
+    eventType:
+      type: string
+      description: 'one of the following: create, read, update, delete, personadd, personremove'
+    identifier:
+      type: array
+      items:
+        type: object
+        properties:
+          value:
+            type: string
+            enum:
+            - fm-user-pk
+            - fm-org-pk
+            - fm-role-pk
+          type:
+            type: string
+          description:
+            type: string
+
+  messages:
+
+    fmOrg:
+      summary: Action taken on a Federation Manager person
+      description: Describes a CRUD action on an org by the Federation Manager
+      tags:
+      - name: org
+      - name: fedMgr
+      bindings:
+        amqp:
+          clientId: fmOrgCrudClient
+      headers:
+        type: object
+        properties:
+          header:
+            type: string
+      payload:
+        type: object
+        properties:
+          resourceType:
+            type: string
+          resourceTypeVersion:
+            type: string
+          schemas:
+            "$ref": "#/components/schemas/schemas"
+          eventType:
+            "$ref": "#/components/schemas/eventType"
+          lastModified:
+            "$ref": "#/components/schemas/lastModified"
+          identifier:
+            "$ref": "#/components/schemas/identifier"
+            description: identiier type fm-org-pk
+          email:
+            "$ref": "#/components/schemas/email"
+          name:
+            "$ref": "#/components/schemas/name"
+          telephoneNumber:
+            "$ref": "#/components/schemas/telephoneNumber"
+          fmIsIdentityProofed:
+            "$ref": "#/components/schemas/fmIsIdentityProofed"

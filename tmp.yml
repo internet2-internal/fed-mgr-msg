@@ -1,0 +1,37 @@
+fmPerson:
+  summary: Action taken on a Federation Manager person
+  description: Describes a CRUD action on a person by the Federation Manager
+  tags:
+  - name: person
+  - name: fedMgr
+  bindings:
+    amqp:
+      clientId: fmPersonCrudClient
+  headers:
+    type: object
+    properties:
+      header:
+        type: string
+  payload:
+    type: object
+    properties:
+      resourceType:
+        type: string
+      resourceTypeVersion:
+        type: string
+      schemas:
+        "$ref": "#/components/schemas/schemas"
+      eventType:
+        "$ref": "#/components/schemas/eventType"
+      lastModified:
+        "$ref": "#/components/schemas/lastModified"
+      identifier:
+        "$ref": "#/components/schemas/identifier"
+      email:
+        "$ref": "#/components/schemas/email"
+      name:
+        "$ref": "#/components/schemas/name"
+      telephoneNumber:
+        "$ref": "#/components/schemas/telephoneNumber"
+      fmIsIdentityProofed:
+        "$ref": "#/components/schemas/fmIsIdentityProofed"
