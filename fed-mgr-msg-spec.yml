@@ -1,7 +1,7 @@
 {
   "asyncapi": "2.0.0",
   "id": "https://github.internet2.edu/internet2/msg/fmPerson",
-  
+
   "info": {
     "title": "Federation Manager Async API",
     "description": "Draft 01: Specification of the Async API for TAP-ICP Federation Manager Messaging",
