@@ -1,0 +1,25 @@
+---
+asyncapi: 2.0.0
+
+channels:
+  fmPerson:
+    publish:
+      message:
+        "$ref": "#/components/messages/fmPerson"
+    subscribe:
+      message:
+        "$ref": "#/components/messages/fmPerson"
+
+  fmOrg:
+    publish:
+      message:
+        "$ref": "#/components/messages/fmOrg"
+    subscribe:
+        "$ref": "#/components/messages/fmOrg"
+
+  fmRole:
+    publish:
+      message:
+        "$ref": "#/components/messages/fmRole"
+    subscribe:
+        "$ref": "#/components/messages/fmRole"
