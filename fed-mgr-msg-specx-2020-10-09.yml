@@ -361,30 +361,30 @@ fmRole:
       fmIsIdentityProofed:
         "$ref": "#/components/schemas/fmIsIdentityProofed"
 
-  fmAssign:
-    summary: Action taken on a Federation Manager role
-    description: Describes a CRUD action on a role by the Federation Manager
-    tags:
-    - name: assign
-    - name: fedMgr
-    bindings:
-      amqp:
-        clientId: fmAssignCrudClient
-    headers:
-      type: object
-      properties:
-        header:
-          type: string
+fmAssign:
+  summary: Action taken on a Federation Manager role
+  description: Describes a CRUD action on a role by the Federation Manager
+  tags:
+  - name: assign
+  - name: fedMgr
+  bindings:
+    amqp:
+      clientId: fmAssignCrudClient
+  headers:
+    type: object
+    properties:
+      header:
+        type: string
     payload:
       type: object
-      properties:
-        eventType:
-          "$ref": "#/components/schemas/eventType"
-        resourceType:
-          type: string
-        resourceTypeVersion:
-          type: string
-        schemas:
-          "$ref": "#/components/schemas/schemas"
-        assignment:
-          "$ref": "#/components/schemas/fmAssign"
+    properties:
+      eventType:
+        "$ref": "#/components/schemas/eventType"
+      resourceType:
+        type: string
+      resourceTypeVersion:
+        type: string
+      schemas:
+        "$ref": "#/components/schemas/schemas"
+      assignment:
+        "$ref": "#/components/schemas/fmAssign"
