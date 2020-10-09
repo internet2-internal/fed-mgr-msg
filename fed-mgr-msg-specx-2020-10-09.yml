@@ -369,7 +369,7 @@ fmRole:
     - name: fedMgr
     bindings:
       amqp:
-        clientId: fmRoleCrudClient
+        clientId: fmAssignCrudClient
     headers:
       type: object
       properties:
@@ -386,5 +386,5 @@ fmRole:
           type: string
         schemas:
           "$ref": "#/components/schemas/schemas"
-         role:
-          "$ref": "#/components/schemas/fmRole"
+        assignment:
+          "$ref": "#/components/schemas/fmAssign"
