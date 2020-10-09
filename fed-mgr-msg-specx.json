@@ -1,6 +1,6 @@
 {
-   "asyncapi": "2.0.0",
-   "info": {
+  "asyncapi": "2.0.0",
+  "info": {
       "title": "Federation Manager Async API",
       "description": "Draft 01: Specification of the Async API for TAP-ICP Federation Manager\nMessaging",
       "termsOfService": "http://asyncapi.org/terms/",
@@ -12,10 +12,8 @@
       "license": {
          "name": "Apache 2.0",
          "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
-      },
-      "version": "1.0.0"
    },
-   "servers": {
+  "servers": {
       "development": {
          "url": "dev.fm.internet2.edu",
          "description": "Development server",
@@ -32,49 +30,51 @@
          "protocol": "amqp"
       }
    },
-   "channels": {
-      "fmPerson": {
-         "publish": {
-            "message": {
-               "$ref": "#/components/messages/fmPerson"
-            }
-         },
-         "subscribe": {
-            "message": {
-               "$ref": "#/components/messages/fmPerson"
-            }
-         }
+  "channels": {
+    "fmPerson": {
+      "publish": {
+        "message": {
+          "$ref": "#/components/messages/fmPerson"
+        }
       },
-      "fmOrg": {
-         "publish": {
-            "message": {
-               "$ref": "#/components/messages/fmOrg"
-            }
-         },
-         "subscribe": {
-            "$ref": "#/components/messages/fmOrg"
-         }
-      },
-      "fmRole": {
-         "publish": {
-            "message": {
-               "$ref": "#/components/messages/fmRole"
-            }
-         },
-         "subscribe": {
-            "$ref": "#/components/messages/fmRole"
-         }
+      "subscribe": {
+        "message": {
+          "$ref": "#/components/messages/fmPerson"
+        }
       }
-   },
-   "components": {
+    },
+    "fmOrg": {
+      "publish": {
+        "message": {
+          "$ref": "#/components/messages/fmOrg"
+        }
+      },
+        "subscribe": {
+          "$ref": "#/components/messages/fmOrg"
+         }
+      },
+    "fmRole": {
+      "publish": {
+        "message": {
+          "$ref": "#/components/messages/fmRole"
+        }
+      },
+      "subscribe": {
+        "message": {
+          "$ref": "#/components/messages/fmRole"
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "lastModified": {
+            "type": "string"
+         },
       "schemas": {
-         "lastModified": {
             "type": "string"
          },
-         "schemas": {
-            "type": "string"
-         },
-         "eventType": {
+      "eventType": {
             "type": "string",
             "enum": [
                "create",
@@ -85,21 +85,23 @@
                "personremove"
             ]
          },
-         "identifier": {
+      "identifier": {
             "type": "array",
             "items": {
                "type": "object",
                "properties": {
                   "value": {
+                     "type": "string"
+                  },
+                  "type": {
                      "type": "string",
                      "enum": [
                         "fm-user-pk",
                         "fm-role-pk",
-                        "fm-org-pk"
+                        "fm-org-pk",
+                        "fm-sf-pk"
                      ]
-                  },
-                  "type": {
-                     "type": "string"
+
                   },
                   "description": {
                      "type": "string"
@@ -107,7 +109,7 @@
                }
             }
          },
-         "email": {
+      "email": {
             "type": "array",
             "description": "same as emailAddress in Core Attribute Specification",
             "items": {
@@ -125,10 +127,10 @@
                }
             }
          },
-         "url": {
+      "url": {
             "type": "string"
          },
-         "name": {
+      "name": {
             "type": "array",
             "items": {
                "type": "object",
@@ -148,10 +150,10 @@
                }
             }
          },
-         "displayName": {
+      "displayName": {
             "type": "string"
          },
-         "roleName": {
+      "roleName": {
             "type": "array",
             "items": {
                "type": "object",
@@ -172,7 +174,7 @@
                }
             }
          },
-         "telephoneNumber": {
+      "telephoneNumber": {
             "type": "array",
             "description": "same as telephoneNumber in Core Attribute Specification",
             "items": {
@@ -190,15 +192,15 @@
                }
             }
          },
-         "fmIsIdentityProofed": {
+      "fmIsIdentityProofed": {
             "type": "boolean"
          }
       },
-      "messages": {
-         "fmPerson": {
-            "summary": "Action taken on a Federation Manager person",
-            "description": "Describes a CRUD action on a person by the Federation Manager",
-            "tags": [
+    "messages": {
+      "fmPerson": {
+        "summary": "Action taken on a Federation Manager person",
+        "description": "Describes a CRUD action on a person by the Federation Manager",
+        "tags": [
                {
                   "name": "person"
                },
@@ -206,121 +208,111 @@
                   "name": "fedMgr"
                }
             ],
-            "bindings": {
+        "bindings": {
                "amqp": {
                   "clientId": "fmPersonCrudClient"
                }
             },
-            "headers": {
-               "type": "object",
-               "properties": {
-                  "header": {
-                     "type": "string"
-                  }
-               }
-            },
-            "payload": {
-               "type": "object",
-               "properties": {
-                  "resourceType": {
-                     "type": "string"
-                  },
-                  "resourceTypeVersion": {
-                     "type": "string"
-                  },
-                  "schemas": {
-                     "$ref": "#/components/schemas/schemas"
-                  },
-                  "eventType": {
-                     "$ref": "#/components/schemas/eventType"
-                  },
-                  "lastModified": {
-                     "$ref": "#/components/schemas/lastModified"
-                  },
-                  "identifier": {
-                     "$ref": "#/components/schemas/identifier"
-                  },
-                  "email": {
-                     "$ref": "#/components/schemas/email"
-                  },
-                  "name": {
-                     "$ref": "#/components/schemas/name"
-                  },
-                  "telephoneNumber": {
-                     "$ref": "#/components/schemas/telephoneNumber"
-                  },
-                  "fmIsIdentityProofed": {
-                     "$ref": "#/components/schemas/fmIsIdentityProofed"
-                  }
-               }
+        "headers": {
+          "type": "object",
+            "properties": {
+              "header": {
+                "type": "string"
+              }
             }
-         },
-         "fmOrg": {
-            "summary": "Action taken on a Federation Manager organization",
-            "description": "Describes a CRUD action on an organization by the Federation Manager",
-            "tags": [
-               {
-                  "name": "org"
-               },
-               {
-                  "name": "fedMgr"
-               }
-            ],
-            "bindings": {
-               "amqp": {
-                  "clientId": "fmOrgCrudClient"
-               }
+          },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "resourceType": {
+              "type": "string"
             },
-            "headers": {
-               "type": "object",
-               "properties": {
-                  "header": {
-                     "type": "string"
-                  }
-               }
+            "resourceTypeVersion": {
+              "type": "string"
             },
-            "payload": {
-               "type": "object",
-               "properties": {
-                  "resourceType": {
-                     "type": "string"
-                  },
-                  "resourceTypeVersion": {
-                     "type": "string"
-                  },
-                  "schemas": {
-                     "$ref": "#/components/schemas/schemas"
-                  },
-                  "eventType": {
-                     "$ref": "#/components/schemas/eventType"
-                  },
-                  "lastModified": {
-                     "$ref": "#/components/schemas/lastModified"
-                  },
-                  "identifier": {
-                     "$ref": "#/components/schemas/identifier"
-                  },
-                  "email": {
-                     "$ref": "#/components/schemas/email"
-                  },
-                  "name": {
-                     "$ref": "#/components/schemas/name"
-                  },
-                  "telephoneNumber": {
-                     "$ref": "#/components/schemas/telephoneNumber"
-                  },
-                  "fmIsIdentityProofed": {
-                     "$ref": "#/components/schemas/fmIsIdentityProofed"
-                  }
-               }
+            "schemas": {
+              "$ref": "#/components/schemas/schemas"
+            },
+            "eventType": {
+              "$ref": "#/components/schemas/eventType"
+            },
+            "lastModified": {
+              "$ref": "#/components/schemas/lastModified"
+            },
+            "identifier": {
+              "$ref": "#/components/schemas/identifier"
+            },
+            "email": {
+              "$ref": "#/components/schemas/email"
+            },
+            "name": {
+               "$ref": "#/components/schemas/name"
+            },
+            "telephoneNumber": {
+              "$ref": "#/components/schemas/telephoneNumber"
+            },
+            "fmIsIdentityProofed": {
+              "$ref": "#/components/schemas/fmIsIdentityProofed"
             }
-         }
-      }
-   },
-   "fmRole": {
-      "summary": "Action taken on a Federation Manager role",
-      "description": "Describes a CRUD action on a role by the Federation Manager",
-      "tags": [
+          }
+        }
+      },
+      "fmOrg": {
+        "summary": "Action taken on a Federation Manager organization",
+        "description": "Describes a CRUD action on an organization by the Federation Manager",
+        "tags": [
+          {
+            "name": "org"
+          },
+          {
+            "name": "fedMgr"
+          }
+        ],
+        "bindings": {
+          "amqp": {
+          "clientId": "fmOrgCrudClient"
+          }
+        },
+        "headers": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "string"
+            }
+          }
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "resourceType": {
+              "type": "string"
+            },
+            "resourceTypeVersion": {
+              "type": "string"
+            },
+            "schemas": {
+              "$ref": "#/components/schemas/schemas"
+            },
+            "eventType": {
+              "$ref": "#/components/schemas/eventType"
+            },
+            "lastModified": {
+              "$ref": "#/components/schemas/lastModified"
+            },
+            "identifier": {
+              "$ref": "#/components/schemas/identifier"
+            },
+
+            "name": {
+              "$ref": "#/components/schemas/name"
+            }
+          }
+        }
+      },
+      "fmRole": {
+        "summary": "Action taken on a Federation Manager role",
+        "description": "Describes a CRUD action on a role by the Federation Manager",
+        "tags": [
          {
             "name": "role"
          },
@@ -329,52 +321,46 @@
          }
       ],
       "bindings": {
-         "amqp": {
-            "clientId": "fmRoleCrudClient"
+        "amqp": {
+          "clientId": "fmRoleCrudClient"
          }
       },
       "headers": {
-         "type": "object",
-         "properties": {
-            "header": {
-               "type": "string"
-            }
-         }
+        "type": "object",
+        "properties": {
+          "header": {
+           "type": "string"
+          }
+        }
       },
       "payload": {
-         "type": "object",
-         "properties": {
-            "resourceType": {
-               "type": "string"
-            },
-            "resourceTypeVersion": {
-               "type": "string"
-            },
-            "schemas": {
-               "$ref": "#/components/schemas/schemas"
-            },
-            "eventType": {
-               "$ref": "#/components/schemas/eventType"
-            },
-            "lastModified": {
-               "$ref": "#/components/schemas/lastModified"
-            },
-            "identifier": {
-               "$ref": "#/components/schemas/identifier"
-            },
-            "email": {
-               "$ref": "#/components/schemas/email"
-            },
-            "name": {
-               "$ref": "#/components/schemas/name"
-            },
-            "telephoneNumber": {
-               "$ref": "#/components/schemas/telephoneNumber"
-            },
-            "fmIsIdentityProofed": {
-               "$ref": "#/components/schemas/fmIsIdentityProofed"
-            }
-         }
+        "type": "object",
+        "properties": {
+          "resourceType": {
+            "type": "string"
+          },
+          "resourceTypeVersion": {
+            "type": "string"
+          },
+          "schemas": {
+            "$ref": "#/components/schemas/schemas"
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/eventType"
+          },
+          "lastModified": {
+            "$ref": "#/components/schemas/lastModified"
+          },
+          "identifier": {
+            "$ref": "#/components/schemas/identifier"
+          },
+
+          "name": {
+            "$ref": "#/components/schemas/name"
+          }
+        }
       }
-   }
+    }
+    }
+  }
 }
