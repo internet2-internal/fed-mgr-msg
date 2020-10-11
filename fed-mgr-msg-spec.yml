@@ -377,14 +377,14 @@ fmAssign:
         type: string
     payload:
       type: object
-    properties:
-      eventType:
-        "$ref": "#/components/schemas/eventType"
-      resourceType:
-        type: string
-      resourceTypeVersion:
-        type: string
-      schemas:
-        "$ref": "#/components/schemas/schemas"
-      assignment:
-        "$ref": "#/components/schemas/fmAssign"
+      properties:
+        eventType:
+          "$ref": "#/components/schemas/eventType"
+        resourceType:
+          type: string
+        resourceTypeVersion:
+          type: string
+        schemas:
+          "$ref": "#/components/schemas/schemas"
+        assignment:
+          "$ref": "#/components/schemas/fmAssign"
