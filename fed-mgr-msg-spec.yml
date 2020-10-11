@@ -323,68 +323,68 @@ components:
           fmIsIdentityProofed:
             "$ref": "#/components/schemas/fmIsIdentityProofed"
 
-fmRole:
-  summary: Action taken on a Federation Manager role
-  description: Describes a CRUD action on a role by the Federation Manager
-  tags:
-  - name: role
-  - name: fedMgr
-  bindings:
-    amqp:
-      clientId: fmRoleCrudClient
-  headers:
-    type: object
-    properties:
-      header:
-        type: string
-  payload:
-    type: object
-    properties:
-      resourceType:
-        type: string
-      resourceTypeVersion:
-        type: string
-      schemas:
-        "$ref": "#/components/schemas/schemas"
-      eventType:
-        "$ref": "#/components/schemas/eventType"
-      lastModified:
-        "$ref": "#/components/schemas/lastModified"
-      identifier:
-        "$ref": "#/components/schemas/identifier"
-      email:
-        "$ref": "#/components/schemas/email"
-      name:
-        "$ref": "#/components/schemas/name"
-      telephoneNumber:
-        "$ref": "#/components/schemas/telephoneNumber"
-      fmIsIdentityProofed:
-        "$ref": "#/components/schemas/fmIsIdentityProofed"
+    fmRole:
+      summary: Action taken on a Federation Manager role
+      description: Describes a CRUD action on a role by the Federation Manager
+      tags:
+      - name: role
+      - name: fedMgr
+      bindings:
+        amqp:
+          clientId: fmRoleCrudClient
+      headers:
+        type: object
+        properties:
+          header:
+            type: string
+      payload:
+        type: object
+        properties:
+          resourceType:
+            type: string
+          resourceTypeVersion:
+            type: string
+          schemas:
+            "$ref": "#/components/schemas/schemas"
+          eventType:
+            "$ref": "#/components/schemas/eventType"
+          lastModified:
+            "$ref": "#/components/schemas/lastModified"
+          identifier:
+            "$ref": "#/components/schemas/identifier"
+          email:
+            "$ref": "#/components/schemas/email"
+          name:
+            "$ref": "#/components/schemas/name"
+          telephoneNumber:
+            "$ref": "#/components/schemas/telephoneNumber"
+          fmIsIdentityProofed:
+            "$ref": "#/components/schemas/fmIsIdentityProofed"
 
-fmAssign:
-  summary: Action taken on a Federation Manager role
-  description: Describes a CRUD action on a role by the Federation Manager
-  tags:
-  - name: assign
-  - name: fedMgr
-  bindings:
-    amqp:
-      clientId: fmAssignCrudClient
-  headers:
-    type: object
-    properties:
-      header:
-        type: string
-    payload:
-      type: object
-      properties:
-        eventType:
-          "$ref": "#/components/schemas/eventType"
-        resourceType:
-          type: string
-        resourceTypeVersion:
-          type: string
-        schemas:
-          "$ref": "#/components/schemas/schemas"
-        assignment:
-          "$ref": "#/components/schemas/fmAssign"
+    fmAssign:
+      summary: Action taken on a Federation Manager role
+      description: Describes a CRUD action on a role by the Federation Manager
+      tags:
+      - name: assign
+      - name: fedMgr
+      bindings:
+        amqp:
+          clientId: fmAssignCrudClient
+      headers:
+        type: object
+        properties:
+          header:
+            type: string
+        payload:
+          type: object
+          properties:
+            eventType:
+              "$ref": "#/components/schemas/eventType"
+            resourceType:
+              type: string
+            resourceTypeVersion:
+              type: string
+            schemas:
+              "$ref": "#/components/schemas/schemas"
+            assignment:
+              "$ref": "#/components/schemas/fmAssign"
