@@ -2,7 +2,7 @@
 asyncapi: 2.0.0
 info:
   title: Federation Manager Async API
-  description: 'Draft 01: Specification of the Async API for TAP-ICP Federation Manager
+  description: 'Draft 02: Specification of the Async API for TAP-ICP Federation Manager
     Messaging'
   termsOfService: http://asyncapi.org/terms/
   contact:
