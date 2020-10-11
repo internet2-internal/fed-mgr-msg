@@ -151,7 +151,7 @@ components:
     lastModified:
       type: string
 
-    schemas:
+    schemaz:
       type: string
 
     eventType:
