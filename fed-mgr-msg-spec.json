@@ -64,6 +64,16 @@
       "subscribe": {
         "$ref": "#/components/messages/fmRole"
       }
+    },
+    "fmAssignment": {
+      "publish": {
+        "message": {
+          "$ref": "#/components/messages/fmAssignment"
+        }
+      },
+      "subscribe": {
+        "$ref": "#/components/messages/fmAssignment"
+      }
     }
   },
   "components": {
@@ -77,8 +87,8 @@
           "resourceTypeVersion": {
             "type": "string"
           },
-          "schemas": {
-            "$ref": "#/components/schemas/schemas"
+          "schemaz": {
+            "$ref": "#/components/schemas/schemaz"
           },
           "eventType": {
             "$ref": "#/components/schemas/eventType"
@@ -112,8 +122,8 @@
           "resourceTypeVersion": {
             "type": "string"
           },
-          "schemas": {
-            "$ref": "#/components/schemas/schemas"
+          "schemaz": {
+            "$ref": "#/components/schemas/schemaz"
           },
           "eventType": {
             "$ref": "#/components/schemas/eventType"
@@ -147,8 +157,8 @@
           "resourceTypeVersion": {
             "type": "string"
           },
-          "schemas": {
-            "$ref": "#/components/schemas/schemas"
+          "schemaz": {
+            "$ref": "#/components/schemas/schemaz"
           },
           "eventType": {
             "$ref": "#/components/schemas/eventType"
@@ -173,7 +183,7 @@
           }
         }
       },
-      "fmAssign": {
+      "fmAssignment": {
         "type": "object",
         "properties": {
           "resourceType": {
@@ -182,8 +192,8 @@
           "resourceTypeVersion": {
             "type": "string"
           },
-          "schemas": {
-            "$ref": "#/components/schemas/schemas"
+          "schemaz": {
+            "$ref": "#/components/schemas/schemaz"
           },
           "eventType": {
             "$ref": "#/components/schemas/eventType"
@@ -211,7 +221,7 @@
       "lastModified": {
         "type": "string"
       },
-      "schemas": {
+      "schemaz": {
         "type": "string"
       },
       "eventType": {
@@ -369,8 +379,8 @@
             "resourceTypeVersion": {
               "type": "string"
             },
-            "schemas": {
-              "$ref": "#/components/schemas/schemas"
+            "schemaz": {
+              "$ref": "#/components/schemas/schemaz"
             },
             "eventType": {
               "$ref": "#/components/schemas/eventType"
@@ -429,8 +439,8 @@
             "resourceTypeVersion": {
               "type": "string"
             },
-            "schemas": {
-              "$ref": "#/components/schemas/schemas"
+            "schemaz": {
+              "$ref": "#/components/schemas/schemaz"
             },
             "eventType": {
               "$ref": "#/components/schemas/eventType"
@@ -455,109 +465,109 @@
             }
           }
         }
-      }
-    }
-  },
-  "fmRole": {
-    "summary": "Action taken on a Federation Manager role",
-    "description": "Describes a CRUD action on a role by the Federation Manager",
-    "tags": [
-      {
-        "name": "role"
       },
-      {
-        "name": "fedMgr"
-      }
-    ],
-    "bindings": {
-      "amqp": {
-        "clientId": "fmRoleCrudClient"
-      }
-    },
-    "headers": {
-      "type": "object",
-      "properties": {
-        "header": {
-          "type": "string"
-        }
-      }
-    },
-    "payload": {
-      "type": "object",
-      "properties": {
-        "resourceType": {
-          "type": "string"
+      "fmRole": {
+        "summary": "Action taken on a Federation Manager role",
+        "description": "Describes a CRUD action on a role by the Federation Manager",
+        "tags": [
+          {
+            "name": "role"
+          },
+          {
+            "name": "fedMgr"
+          }
+        ],
+        "bindings": {
+          "amqp": {
+            "clientId": "fmRoleCrudClient"
+          }
         },
-        "resourceTypeVersion": {
-          "type": "string"
+        "headers": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "string"
+            }
+          }
         },
-        "schemas": {
-          "$ref": "#/components/schemas/schemas"
-        },
-        "eventType": {
-          "$ref": "#/components/schemas/eventType"
-        },
-        "lastModified": {
-          "$ref": "#/components/schemas/lastModified"
-        },
-        "identifier": {
-          "$ref": "#/components/schemas/identifier"
-        },
-        "email": {
-          "$ref": "#/components/schemas/email"
-        },
-        "name": {
-          "$ref": "#/components/schemas/name"
-        },
-        "telephoneNumber": {
-          "$ref": "#/components/schemas/telephoneNumber"
-        },
-        "fmIsIdentityProofed": {
-          "$ref": "#/components/schemas/fmIsIdentityProofed"
-        }
-      }
-    }
-  },
-  "fmAssign": {
-    "summary": "Action taken on a Federation Manager role",
-    "description": "Describes a CRUD action on a role by the Federation Manager",
-    "tags": [
-      {
-        "name": "assign"
-      },
-      {
-        "name": "fedMgr"
-      }
-    ],
-    "bindings": {
-      "amqp": {
-        "clientId": "fmAssignCrudClient"
-      }
-    },
-    "headers": {
-      "type": "object",
-      "properties": {
-        "header": {
-          "type": "string"
+        "payload": {
+          "type": "object",
+          "properties": {
+            "resourceType": {
+              "type": "string"
+            },
+            "resourceTypeVersion": {
+              "type": "string"
+            },
+            "schemaz": {
+              "$ref": "#/components/schemas/schemaz"
+            },
+            "eventType": {
+              "$ref": "#/components/schemas/eventType"
+            },
+            "lastModified": {
+              "$ref": "#/components/schemas/lastModified"
+            },
+            "identifier": {
+              "$ref": "#/components/schemas/identifier"
+            },
+            "email": {
+              "$ref": "#/components/schemas/email"
+            },
+            "name": {
+              "$ref": "#/components/schemas/name"
+            },
+            "telephoneNumber": {
+              "$ref": "#/components/schemas/telephoneNumber"
+            },
+            "fmIsIdentityProofed": {
+              "$ref": "#/components/schemas/fmIsIdentityProofed"
+            }
+          }
         }
       },
-      "payload": {
-        "type": "object",
-        "properties": {
-          "eventType": {
-            "$ref": "#/components/schemas/eventType"
+      "fmAssignment": {
+        "summary": "Action taken on a Federation Manager role",
+        "description": "Describes a CRUD action on a role by the Federation Manager",
+        "tags": [
+          {
+            "name": "assign"
           },
-          "resourceType": {
-            "type": "string"
+          {
+            "name": "fedMgr"
+          }
+        ],
+        "bindings": {
+          "amqp": {
+            "clientId": "fmAssignCrudClient"
+          }
+        },
+        "headers": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "string"
+            }
           },
-          "resourceTypeVersion": {
-            "type": "string"
-          },
-          "schemas": {
-            "$ref": "#/components/schemas/schemas"
-          },
-          "assignment": {
-            "$ref": "#/components/schemas/fmAssign"
+          "payload": {
+            "type": "object",
+            "properties": {
+              "eventType": {
+                "$ref": "#/components/schemas/eventType"
+              },
+              "resourceType": {
+                "type": "string"
+              },
+              "resourceTypeVersion": {
+                "type": "string"
+              },
+              "schemaz": {
+                "$ref": "#/components/schemas/schemaz"
+              },
+              "assignment": {
+                "$ref": "#/components/schemas/fmAssignment"
+              }
+            }
           }
         }
       }
