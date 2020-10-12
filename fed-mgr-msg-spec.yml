@@ -130,7 +130,7 @@ components:
         fmIsIdentityProofed:
           "$ref": "#/components/schemas/fmIsIdentityProofed"
 
-    fmAssign:
+    fmAssignment:
       type: object
       properties:
         resourceType:
