@@ -393,4 +393,4 @@ components:
             schemaz:
               "$ref": "#/components/schemas/schemaz"
             assignment:
-              "$ref": "#/components/schemas/fmAssign"
+              "$ref": "#/components/schemas/fmAssignment"
