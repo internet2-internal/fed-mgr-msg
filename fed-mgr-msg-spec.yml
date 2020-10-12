@@ -48,6 +48,12 @@ channels:
         "$ref": "#/components/messages/fmRole"
     subscribe:
         "$ref": "#/components/messages/fmRole"
+  fmAssignment:
+    publish:
+      message:
+        "$ref": "#/components/messages/fmAssignment"
+    subscribe:
+        "$ref": "#/components/messages/fmAssignment"
 
 components:
   schemas:
