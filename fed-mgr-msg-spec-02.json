@@ -266,68 +266,54 @@
           "org": {
             "$ref": "#/components/schemas/fmOrg"
             },
-          "person": {
-            "type": "array",
-              "items": {
+            "person": {
+              "type": "array",
+                "items": {
                 "$ref": "#/components/schemas/fmPerson"
-               }
-              }
-		     }
-	     	},
-			  "lastModified": {
-				"type": "string"
-			   },
-			  "schemaz": {
-				"type": "string"
-	   		},
-			"eventType": {
-				"type": "string",
-				"enum": [
-					"create",
-					"read",
-					"update",
-					"delete",
-					"personadd",
-					"personremove"
+                }
+	        }
+	      }
+	    },
+		"lastModified": {
+		  "type": "string"
+		  },
+		"schemaz": {
+		  "type": "string"
+  	    },
+		"eventType": {
+			"type": "string",
+			"enum": [
+				"create",
+				"read",
+				"update",
+				"delete",
+				"personadd",
+				"personremove"
+			]
+		  },
+		  "identifier": {
+			"type": "string",
+			"enum": [
+				"fm-user-pk",
+				"fm-role-pk",
+				"fm-org-pk",
+				"fm-assignment-pk"
 				]
-			},
-			"identifier": {
-				"type": "array",
-				"items": {
-					"type": "object",
-					"properties": {
-						"value": {
-							"type": "string",
-							"enum": [
-								"fm-user-pk",
-								"fm-role-pk",
-								"fm-org-pk",
-								"fm-assign-pk"
-							]
-						},
-						"type": {
-							"type": "string"
-						},
-						"description": {
-							"type": "string"
-						}
-					}
-				}
-			},
+			 },
 			"email": {
-				"type": "array",
-				"description": "same as emailAddress in Core Attribute Specification",
-				"items": {
-					"type": "object",
-					"properties": {
-						"address": {
-							"type": "string"
+		  	"type": "array",
+		  	"description": "same as emailAddress in Core Attribute Specification",
+		  	"items": {
+				"type": "object",
+				 "properties": {
+				    "address": {
+					  "type": "string"
 						},
-						"type": {
-							"type": "string"
+					"type": {
+						"type": "string"
 						},
-						"verified": {
-							"type": "string"
+					"verified": {
+						"type": "string"
 						}
 					}
 				}
@@ -358,35 +344,14 @@
 					}
 				}
 			},
-			"orgName": {
-					"type": "object",
-					"properties": {
-					  "oName": {
-				  	 "type": "string"
-					  },
-					  "oNameType": {
-				        "type": "array",
-				        "items": {
-					      "type": "object",
-					      "properties": {
-						    "value": {
-							  "type": "string",
-							  "enum": [
-							  	"exec",
-							  	"site-admin",
-							  	"delegated-admin",
-							  	"registration-authority-admin",
-							  	"cert-rao"
-							  ]
-						    },
-						    "description": {
-							  "type": "string"
-						    }
-					      }
-				        }
-			          }
-			        }
-			      },
+			"orgName":  {
+						"type": "string",
+						"enum": [
+							"legal",
+							"display",
+							"canonical"
+						  ]
+						},
 			  "roleName": {
 				"type": "array",
 				"items": {
@@ -544,5 +509,5 @@
 				}
 		  }
 	   }
-	}
+	 }
  }
