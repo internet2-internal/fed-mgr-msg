@@ -1,0 +1,114 @@
+{
+  "asyncapi": "2.0.0",
+
+  "info": {
+    "title": "Federation Manager Async API",
+    "description": "Draft 03: Specification of the Async API for TAP-ICP Federation Manager Messaging",
+    "termsOfService": "http://asyncapi.org/terms/",
+    "contact": {
+      "name": "API Support",
+      "url": "http://www.asyncapi.org/support",
+      "email": "support@asyncapi.org"
+    },
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version": "1.0.0"
+  },
+
+  "servers": {
+
+    "development": {
+      "url": "dev.fm.internet2.edu",
+      "description": "Development server",
+      "protocol": "amqp"
+    },
+    "staging": {
+      "url": "staging.fm.internet2.edu",
+      "description": "Staging server",
+      "protocol": "amqp"
+    },
+    "production": {
+      "url": "api.fm.internet2.edu",
+      "description": "Production server",
+      "protocol": "amqp"
+    }
+  },
+
+  "channels": {
+    "fmPerson": {
+      "publish": {
+        "message": {
+          "$ref": "#/components/messages/fmPerson"
+        }
+      },
+      "subscribe": {
+        "message": {
+          "$ref": "#/components/messages/fmPerson"
+        }
+      }
+    }
+
+  },
+
+  "components": {
+    "schemas": {
+      "fmPerson": {
+        "type": "object",
+        "properties": {
+          "resourceType": {
+            "type": "string"
+          },
+          "resourceTypeVersion": {
+            "type": "string"
+          },
+          "schemaz": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": {
+      "fmPerson": {
+        "summary": "Action taken on a Federation Manager person",
+        "description": "Describes a CRUD action on a person by the Federation Manager",
+        "tags": [
+          {
+            "name": "person"
+          },
+          {
+            "name": "fedMgr"
+          }
+        ],
+        "bindings": {
+          "amqp": {
+            "clientId": "fmPersonCrudClient"
+          }
+        },
+        "headers": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "string"
+            }
+          }
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "resourceType": {
+              "type": "string"
+            },
+            "resourceTypeVersion": {
+              "type": "string"
+            },
+            "schemaz": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+   }
+ }
