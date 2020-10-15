@@ -292,11 +292,6 @@
 			]
 		  },
 		  "identifier": {
-		    "type": "object",
-		    "properties": {
-		    "value": {
-		      "type": "string"
-		      },
 			"type": "string",
 			"enum": [
 				"fm-user-pk",
@@ -304,7 +299,6 @@
 				"fm-org-pk",
 				"fm-assignment-pk"
 				]
-			   }
 			 },
 			"email": {
 		  	"type": "array",
