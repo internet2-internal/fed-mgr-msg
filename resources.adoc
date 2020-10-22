@@ -1,1 +1,1 @@
-\#inctrust-si Internet2 Slack channel with posts on FedMgr Async API
+"#inctrust-si Internet2 Slack channel with posts on FedMgr Async API"
