@@ -22,8 +22,8 @@ Editor: {Editor}, {Email} +
 ** link:https://github.internet2.edu/internet2/event-msg/blob/master/fm/federation-manager-pxp.adoc[] <= Federation Manager P*P
 ** link:https://github.internet2.edu/internet2/fed-mgr-msg/blob/master/fed-mgr-msg-implementers-draft.adoc[] <= FM Message Schema (Implementer's Draft)
 * Federation Manager Async API Specification
-** link:fm-latestValid.json[] <= Draft 05 Specification of the Async API for Federation Manager Messaging, JSON representation
+** link:fm-latestValid.json[] <= Draft 06 Specification of the Async API for Federation Manager Messaging, JSON representation
 ** link:fm-latest.json[] <= Latest (unverified) Draft Specification of the Async API for Federation Manager Messaging, JSON representation
-** link:asyncApiDoc.md[] <= Documentation Draft 05 Federation Manager Async API
+** link:asyncApiDoc.md[] <= Documentation Draft 06 Federation Manager Async API
 ** link:https://github.internet2.edu/pages/internet2/internet2.github.io/asyncapi/index.html[] HTML version of API Documentation. Click on things!
 * https://www.asyncapi.com/ <= Async API Home
