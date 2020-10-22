@@ -137,7 +137,7 @@
 					"lastModified": {
 					  "type": "string"
 					  },
-					"schemaz": {
+					"schemas": {
 					  "type": "string"
 			  	    },
 					"eventType": {
