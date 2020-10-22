@@ -2,7 +2,7 @@
 	"asyncapi": "2.0.0",
 	"info": {
 		"title": "Federation Manager Async API",
-		"description": "Draft 06: Specification of the Async API for TAP-ICP Federation Manager\nMessaging",
+		"description": "Draft 05: Specification of the Async API for TAP-ICP Federation Manager\nMessaging",
 		"termsOfService": "http://asyncapi.org/terms/",
 		"contact": {
 			"name": "API Support",
@@ -128,6 +128,31 @@
 
 	"components": {
 		"schemas": {
+			"headers": {
+					"type": "object",
+					"properties": {
+						"header": {
+							"type": "string"
+						},
+					"lastModified": {
+					  "type": "string"
+					  },
+					"schemaz": {
+					  "type": "string"
+			  	    },
+					"eventType": {
+						"type": "string",
+						"enum": [
+							"create",
+							"read",
+							"update",
+							"delete",
+							"personadd",
+							"personremove"
+						]
+					  }
+					}
+				},
 			"fmRole": {
 				"type": "object",
 				"properties": {
@@ -137,17 +162,8 @@
 					"resourceTypeVersion": {
 						"type": "string"
 					},
-					"schemas": {
-						"$ref": "#/components/schemas/schemaz"
-					},
-					"eventType": {
-						"$ref": "#/components/schemas/eventType"
-					},
 					"roleName": {
 						"$ref": "#/components/schemas/name"
-					},
-					"lastModified": {
-						"$ref": "#/components/schemas/lastModified"
 					},
 					"identifier": {
 						"$ref": "#/components/schemas/identifier"
@@ -172,20 +188,11 @@
 					"resourceTypeVersion": {
 						"type": "string"
 					},
-					"schemas": {
-						"$ref": "#/components/schemas/schemaz"
-					},
-					"eventType": {
-						"$ref": "#/components/schemas/eventType"
-					},
 					"orgName": {
 						"$ref": "#/components/schemas/orgName"
 					},
 					"orgUrl": {
 						"$ref": "#/components/schemas/url"
-					},
-					"lastModified": {
-						"$ref": "#/components/schemas/lastModified"
 					},
 					"identifier": {
 						"$ref": "#/components/schemas/identifier"
@@ -213,17 +220,8 @@
 					"resourceTypeVersion": {
 						"type": "string"
 					},
-					"schemas": {
-						"$ref": "#/components/schemas/schemaz"
-					},
-					"eventType": {
-						"$ref": "#/components/schemas/eventType"
-					},
 					"name": {
 						"$ref": "#/components/schemas/name"
-					},
-					"lastModified": {
-						"$ref": "#/components/schemas/lastModified"
 					},
 					"identifier": {
 						"$ref": "#/components/schemas/identifier"
@@ -248,15 +246,6 @@
 					"resourceTypeVersion": {
 						"type": "string"
 					},
-					"schemas": {
-						"$ref": "#/components/schemas/schemaz"
-					},
-					"eventType": {
-						"$ref": "#/components/schemas/eventType"
-					},
-					"lastModified": {
-						"$ref": "#/components/schemas/lastModified"
-					},
 					"identifier": {
 						"$ref": "#/components/schemas/identifier"
 					},
@@ -274,23 +263,6 @@
 	        }
 	      }
 	    },
-		"lastModified": {
-		  "type": "string"
-		  },
-		"schemaz": {
-		  "type": "string"
-  	    },
-		"eventType": {
-			"type": "string",
-			"enum": [
-				"create",
-				"read",
-				"update",
-				"delete",
-				"personadd",
-				"personremove"
-			]
-		  },
 		  "identifier": {
 				"type": "object",
 				"properties": {
@@ -368,7 +340,7 @@
 					 }
 					}
 				},
-			  "roleName": {
+			"roleName": {
 					"type": "object",
 					"properties": {
 						"value": {
@@ -426,17 +398,12 @@
 					}
 				},
 				"headers": {
-					"type": "object",
-					"properties": {
-						"header": {
-							"type": "string"
-						}
-					}
-				},
+				  "$ref": "#/components/schemas/headers"
+			   },
 				"payload": {
 				  "$ref": "#/components/schemas/fmPerson"
-			    }
-			   },
+				 }
+			 },
 			"fmOrg": {
 				"summary": "Action taken on a Federation Manager organization",
 				"description": "Describes a CRUD action on an organization by the Federation Manager",
@@ -454,13 +421,8 @@
 					}
 				},
 				"headers": {
-					"type": "object",
-					"properties": {
-						"header": {
-							"type": "string"
-						}
-					}
-				},
+				  "$ref": "#/components/schemas/headers"
+			   },
 				"payload": {
 				  "$ref": "#/components/schemas/fmOrg"
 				}
@@ -482,13 +444,8 @@
 					}
 				},
 				"headers": {
-					"type": "object",
-					"properties": {
-						"header": {
-							"type": "string"
-						}
-					}
-				},
+				  "$ref": "#/components/schemas/headers"
+			   },
 				"payload": {
 							"$ref": "#/components/schemas/fmRole"
 				}
@@ -510,17 +467,12 @@
 					}
 				},
 				"headers": {
-					"type": "object",
-					"properties": {
-						"header": {
-							"type": "string"
-						}
-					}
-				},
+				  "$ref": "#/components/schemas/headers"
+			   },
 				"payload": {
 					"$ref": "#/components/schemas/fmAssignment"
 				}
 		  }
 	   }
 	 }
- }
+}
