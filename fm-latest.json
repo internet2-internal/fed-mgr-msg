@@ -163,19 +163,10 @@
 						"type": "string"
 					},
 					"roleName": {
-						"$ref": "#/components/schemas/name"
+						"$ref": "#/components/schemas/roleName"
 					},
 					"identifier": {
 						"$ref": "#/components/schemas/identifier"
-					},
-					"email": {
-						"$ref": "#/components/schemas/email"
-					},
-					"telephoneNumber": {
-						"$ref": "#/components/schemas/telephoneNumber"
-					},
-					"fmIsIdentityProofed": {
-						"$ref": "#/components/schemas/fmIsIdentityProofed"
 					}
 				}
 			},
@@ -201,7 +192,7 @@
 						"$ref": "#/components/schemas/email"
 					},
 					"name": {
-						"$ref": "#/components/schemas/name"
+						"$ref": "#/components/schemas/orgName"
 					},
 					"telephoneNumber": {
 						"$ref": "#/components/schemas/telephoneNumber"
