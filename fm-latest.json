@@ -2,7 +2,7 @@
 	"asyncapi": "2.0.0",
 	"info": {
 		"title": "Federation Manager Async API",
-		"description": "Draft 06: Specification of the Async API for TAP-ICP Federation Manager\nMessaging",
+		"description": "Draft 07: Specification of the Async API for TAP-ICP Federation Manager\nMessaging",
 		"termsOfService": "http://asyncapi.org/terms/",
 		"contact": {
 			"name": "API Support",
@@ -190,9 +190,6 @@
 					},
 					"email": {
 						"$ref": "#/components/schemas/email"
-					},
-					"name": {
-						"$ref": "#/components/schemas/orgName"
 					},
 					"telephoneNumber": {
 						"$ref": "#/components/schemas/telephoneNumber"
