@@ -26,4 +26,5 @@ Editor: {Editor}, {Email} +
 ** link:fm-latestValid.json[] <= Draft 07 Specification of the Async API for Federation Manager Messaging, JSON representation
 ** link:fm-latest.json[] <= Latest (unverified) Draft Specification of the Async API for Federation Manager Messaging, JSON representation
 ** link:https://github.internet2.edu/pages/internet2/internet2.github.io/asyncapi/index.html[] HTML version of API Documentation. Click on things!
+** link:https://github.internet2.edu/pages/internet2/internet2.github.io/asyncapi/asyncapi.md[] Markdown version of API Documentation
 * https://www.asyncapi.com/ <= Async API Home
