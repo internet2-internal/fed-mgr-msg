@@ -1,8 +1,8 @@
 = fed-mgr-msg:  Event-Driven Architecture
 
 :Email:     hazelton@internet2.edu
-:Date:      2020-10-22
-:Revision:  06
+:Date:      2020-10-23
+:Revision:  07
 :SelfLink:  https://github.internet2.edu/internet2/fed-mgr-msg/blob/master/README.adoc
 :Editor:    Keith Hazelton
 :Email:     hazelton@internet2.edu
