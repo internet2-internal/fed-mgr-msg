@@ -1,8 +1,8 @@
 = fed-mgr-msg:  Event-Driven Architecture
 
 :Email:     hazelton@internet2.edu
-:Date:      2020-10-23
-:Revision:  07
+:Date:      2020-10-26
+:Revision:  08
 :SelfLink:  https://github.internet2.edu/internet2/fed-mgr-msg/blob/master/README.adoc
 :Editor:    Keith Hazelton
 :Email:     hazelton@internet2.edu
@@ -23,7 +23,7 @@ Editor: {Editor}, {Email} +
 ** link:https://github.internet2.edu/internet2/fed-mgr-msg/blob/master/fed-mgr-msg-implementers-draft.adoc[] <= FM Message Schema (Implementer's Draft)
 
 * Federation Manager Async API Specification
-** link:fm-latestValid.json[] <= Draft 07 Specification of the Async API for Federation Manager Messaging, JSON representation
+** link:fm-latestValid.json[] <= Draft Specification of the Async API for Federation Manager Messaging, JSON representation
 ** link:fm-latest.json[] <= Latest (unverified) Draft Specification of the Async API for Federation Manager Messaging, JSON representation
 ** link:https://github.internet2.edu/pages/internet2/internet2.github.io/asyncapi/index.html[] HTML version of API Documentation. Click on things!
 ** link:asyncapi/asyncapi.md[] Markdown version of API Documentation
